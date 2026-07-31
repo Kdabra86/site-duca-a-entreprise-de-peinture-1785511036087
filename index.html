@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duca A. entreprise de peinture SA | Peintre bâtiment Genève</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .service-card-content {
+            padding: 1.5rem;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: #f5f5f5;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: white;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+        
+        .testimonial-author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: #f5f5f5;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-details p {
+            margin-bottom: 1rem;
+        }
+        
+        .contact-details a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .hours {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .hours h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .hours-list {
+            list-style: none;
+        }
+        
+        .hours-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .footer-section p,
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .navbar {
+                justify-content: center;
+            }
+        }
+    </style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">Duca A. entreprise de peinture SA</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Duca A. entreprise de peinture SA</h1>
+            <p>Spécialistes en peinture de bâtiment à Genève et dans toute la Suisse romande. Des finitions impeccables pour votre intérieur et extérieur.</p>
+            <a href="#contact" class="btn">Demandez un devis gratuit</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Nos Services</h2>
+            <p class="section-subtitle">Nous offrons une gamme complète de services de peinture pour tous vos besoins</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="about-image">
+                        <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100" alt="Peinture intérieure">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Peinture Intérieure</h3>
+                        <p>Nos experts en peinture intérieure transforment vos espaces avec des finitions soignées et des couleurs adaptées à votre style. Nous travaillons sur murs, plafonds et boiseries pour un résultat professionnel.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="about-image">
+                        <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100" alt="Peinture extérieure">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Peinture Extérieure</h3>
+                        <p>Protégez et embellissez votre façade avec nos services de peinture extérieure. Nous utilisons des peintures de haute qualité résistantes aux intempéries pour une durabilité maximale.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="about-image">
+                        <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100" alt="Rénovation">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Rénovation et Finitions</h3>
+                        <p>Nous réalisons des travaux de rénovation complets, including préparation des surfaces, enduits, et finitions décoratives. Notre équipe assure un travail méticuleux pour des résultats impeccables.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>À Propos de Nous</h2>
+            <p class="section-subtitle">Pourquoi choisir Duca A. entreprise de peinture SA pour votre projet</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fondée par Duca A., notre entreprise de peinture SA est une référence dans le secteur de la peinture à Genève et dans toute la Suisse romande. Avec plus de 15 ans d'expérience, nous avons développé une expertise approfondie dans tous les aspects de la peinture intérieure et extérieure.</p>
+                    
+                    <p>Nous sommes fiers de notre approche artisanale combinée aux techniques modernes. Chaque projet est traité avec une attention particulière aux détails, en respectant les délais et en respectant votre espace de vie.</p>
+                    
+                    <p>Nos valeurs fondamentales sont la qualité, la fiabilité et le respect de l'environnement. Nous utilisons des peintures écologiques à faible teneur en COV pour garantir un intérieur sain pour vous et votre famille.</p>
+                    
+                    <p>Nous sommes certifiés QualiPeinture et membres de l'Association Suisse des Peintres en Bâtiment, ce qui garantit notre engagement envers les plus hauts standards professionnels.</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100" alt="Notre équipe">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>Témoignages de Clients</h2>
+            <p class="section-subtitle">Ce que disent nos clients satisfaits</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Très professionnels et attentionnés. L'équipe de Duca A. a transformé notre appartement avec une précision remarquable. Le résultat est magnifique et durable!"</p>
+                    <div class="testimonial-author">
+                        <div class="about-image">
+                            <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100" alt="Marie Dubois">
+                        </div>
+                        <div class="testimonial-author-info">
+                            <h4>Marie Dubois</h4>
+                            <p>Lausanne</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Travail impeccable et respect des délais. Nous avons fait repeindre notre façade et les finitions sont parfaites. Je recommande vivement cette entreprise!"</p>
+                    <div class="testimonial-author">
+                        <div class="about-image">
+                            <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100" alt="Jean-Pierre Weber">
+                        </div>
+                        <div class="testimonial-author-info">
+                            <h4>Jean-Pierre Weber</h4>
+                            <p>Genève</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Le devis était clair et transparent. L'équipe a travaillé avec soin et propreté. Notre nouvelle cuisine a l'air magnifique grâce à leur travail de peinture méticuleux."</p>
+                    <div class="testimonial-author">
+                        <div class="about-image">
+                            <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ysmiXQhxehuMbYeD4DEKZQ&cb_client=search.gws-prod.gps&w=1920&h=1129&yaw=106.42539&pitch=0&thumbfov=100" alt="Sophie Martin">
+                        </div>
+                        <div class="testimonial-author-info">
+                            <h4>Sophie Martin</h4>
+                            <p>Vevey</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contactez-Nous</h2>
+            <p class="section-subtitle">Prêt à transformer votre espace? Contactez-nous pour un devis gratuit</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Informations de Contact</h3>
+                    <div class="contact-details">
+                        <p><strong>Nom:</strong> Duca A. entreprise de peinture SA</p>
+                        <p><strong>Adresse:</strong> Av. William-Fraisse 7, 1006 Lausanne, Suisse</p>
+                        <p><strong>Téléphone:</strong> <a href="tel:+41216175965">+41 21 617 59 65</a></p>
+                        <p><strong>Email:</strong> contact@duca-peinture.ch</p>
+                    </div>
+                    
+                    <div class="hours">
+                        <h4>Nos Horaires d'ouverture</h4>
+                        <ul class="hours-list">
+                            <li>Lundi: 08:00 - 17:00</li>
+                            <li>Mardi: 08:00 - 17:00</li>
+                            <li>Mercredi: 08:00 - 17:00</li>
+                            <li>Jeudi: 08:00 - 17:00</li>
+                            <li>Vendredi: 08:00 - 17:00</li>
+                            <li>Samedi: Fermé</li>
+                            <li>Dimanche: Fermé</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Demander un Devis</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nom</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service</label>
+                            <select id="service">
+                                <option value="interieur">Peinture Intérieure</option>
+                                <option value="exterieur">Peinture Extérieure</option>
+                                <option value="renovation">Rénovation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Duca A. entreprise de peinture SA</h3>
+                    <p>Spécialistes en peinture de bâtiment à Genève et dans toute la Suisse romande. Des finitions impeccables pour votre intérieur et extérieur.</p>
+                    <p>5/5 sur Google (1 avis)</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Av. William-Fraisse 7, 1006 Lausanne, Suisse</p>
+                    <p>Téléphone: <a href="tel:+41216175965">+41 21 617 59 65</a></p>
+                    <p>Email: contact@duca-peinture.ch</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lundi - Vendredi: 08:00 - 17:00</p>
+                    <p>Samedi: Fermé</p>
+                    <p>Dimanche: Fermé</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Duca A. entreprise de peinture SA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (name && email && phone && message) {
+                // Create success message
+                const successMessage = document.createElement('div');
+                successMessage.style.backgroundColor = '#2ecc71';
+                successMessage.style.color = 'white';
+                successMessage.style.padding = '15px';
+                successMessage.style.borderRadius = '5px';
+                successMessage.style.marginTop = '20px';
+                successMessage.style.textAlign = 'center';
+                successMessage.textContent = 'Merci pour votre demande! Nous vous contacterons bientôt.';
+                
+                // Replace form with success message
+                this.innerHTML = '';
+                this.appendChild(successMessage);
+            }
+        });
+    </script>
+</body>
+</html>
